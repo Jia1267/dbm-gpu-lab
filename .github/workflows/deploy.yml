@@ -28,8 +28,8 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-      # Pages has no SPA fallback: serve the app for unknown paths so deep links work
-      - run: cp dist/index.html dist/404.html
+      # npm run build also pre-renders every route with its content and writes 404.html (the plain app shell),
+      # sitemap.xml and robots.txt; see scripts/prerender-routes.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

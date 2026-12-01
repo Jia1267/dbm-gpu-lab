@@ -37,7 +37,6 @@ function sizeModel(i, tr) {
 export default function Models() {
   const { tr, zh } = useLang();
   const MF = useStore(app, (s) => s.MF);
-  useEffect(() => { document.title = tr('Open models', '开源模型') + ' · DBM GPU Lab'; });
   const catName = (c) => (zh ? MCAT_ZH[c[0]][0] : c[1]);
   const TN = { 1: [tr('Fits 24 GB', '24 GB 可跑'), 'RTX 4090 · RTX A5000'], 2: [tr('Fits 48 GB', '48 GB 可跑'), 'RTX A6000 · RTX PRO 5000'], 3: [tr('Fits 96 GB', '96 GB 可跑'), 'RTX PRO 6000 · H100'], 4: [tr('Multi-GPU', '多卡'), tr('2 to 8 GPUs in one server', '一台服务器 2–8 张卡')], 5: [tr('Beyond one server', '超出单台服务器'), tr('More than 8 × 96 GB', '超过 8 × 96 GB')] };
   const LIC = { o: [tr('Commercial OK', '可商用'), 'ok'], c: [tr('Conditions', '有条件'), 'cond'], n: [tr('Non-commercial', '非商用'), 'nc'] };

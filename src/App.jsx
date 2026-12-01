@@ -3,6 +3,7 @@ import { Routes, Route, Link, useLocation, useNavigate, NavLink, Navigate } from
 import { LangProvider, useLang, basePath } from './i18n.jsx';
 import { useStore } from './store.js';
 import { app } from './state.js';
+import { meta } from './seo.js';
 import { Ico, A } from './ui.jsx';
 import Home from './pages/Home.jsx';
 import Explorer from './pages/Explorer.jsx';
@@ -28,6 +29,8 @@ function Shell() {
   const base = basePath(loc.pathname);
 
   useEffect(() => { document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'; }, [lang]);
+  /* same title as the pre-rendered page (seo.js) */
+  useEffect(() => { document.title = meta(loc.pathname).full; }, [loc.pathname]);
   useEffect(() => {
     setDrawer(false);
     const MF = app.get().MF;
@@ -71,6 +74,7 @@ function Shell() {
 function Header({ base, drawer, setDrawer }) {
   const { tr, p, zh } = useLang();
   const nav = useNavigate();
+  const loc = useLocation();
   const [q, setQ] = useState('');
   const items = [['/gpus', tr('GPUs', 'GPU'), ['/gpus', '/gpu']], ['/scenarios', tr('Scenarios', '场景'), ['/scenarios']], ['/workloads', tr('Workloads', '工作负载'), ['/workloads']], ['/models', tr('Models', '模型'), ['/models']], ['/benchmarks', tr('Benchmarks', '测试'), ['/benchmarks']]];
   const cur = (m) => m.some((x) => base === x || base.startsWith(x + '/'));
@@ -88,7 +92,7 @@ function Header({ base, drawer, setDrawer }) {
           <form className="nsearch" role="search" onSubmit={(e) => { e.preventDefault(); nav(p('/gpus') + (q ? '?q=' + encodeURIComponent(q) : '')); }}>
             <Ico id="i-search" /><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('Search GPUs', '搜索 GPU')} aria-label={tr('Search GPUs', '搜索 GPU')} autoComplete="off" />
           </form>
-          <Link className="lang" to={other + (base === '/gpus' ? window.location.search : '')} hrefLang={zh ? 'en' : 'zh'} aria-label={zh ? 'Switch to English' : '切换到中文'}>{zh ? 'EN' : '中文'}</Link>
+          <Link className="lang" to={other + (base === '/gpus' ? loc.search : '')} hrefLang={zh ? 'en' : 'zh'} aria-label={zh ? 'Switch to English' : '切换到中文'}>{zh ? 'EN' : '中文'}</Link>
           <A to="/advisor/1" className="btn btn-primary btn-sm">{tr('Find my GPU', '帮我选卡')}</A>
           <button className="burger" aria-label={tr('Open menu', '打开菜单')} aria-expanded={drawer} aria-controls="drawer" onClick={() => setDrawer(!drawer)}><Ico id="i-menu" /></button>
         </div>

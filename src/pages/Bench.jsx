@@ -35,7 +35,6 @@ export default function Bench() {
   const [conc, setConc] = useState(8);
   const [metric, setMetric] = useState('agg');
   const [om, setOm] = useState('gpt-oss:20b');
-  useEffect(() => { document.title = tr('Benchmarks', '测试数据') + ' · DBM GPU Lab'; });
   const flagged = VLLM[model].flag;
   const T = TABS.find((t) => t[0] === tab);
   const ext = T[3] && EXT[T[3]];

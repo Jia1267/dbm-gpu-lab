@@ -52,7 +52,6 @@ export default function Detail() {
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
-  useEffect(() => { if (g) document.title = g.name + ' · DBM GPU Lab'; }, [g]);
   if (!g) return <Navigate to={p('/gpus')} replace />;
 
   const alts = GPUS.filter((x) => x.id !== g.id && x.gfx === g.gfx).sort((a, c) => Math.abs(a.vtot - g.vtot) - Math.abs(c.vtot - g.vtot) || Math.abs(a.tier - g.tier) - Math.abs(c.tier - g.tier) || c.bw - a.bw).slice(0, 2);

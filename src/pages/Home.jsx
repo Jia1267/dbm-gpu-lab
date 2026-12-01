@@ -9,7 +9,7 @@ import { Ico, A, St, img } from '../ui.jsx';
 import Select from '../Select.jsx';
 
 /* Start loading the 3D hero as soon as this page's code loads */
-const hero3d = typeof window === 'undefined' ? Promise.reject() : import('../hero3d.js');
+const hero3d = typeof window === 'undefined' ? new Promise(() => {}) : import('../hero3d.js'); /* never settles when pre-rendering on the server */
 
 /* Hero visual: the 3D exploded-view card; the photo only shows if WebGL is unavailable */
 function HeroGpu() {
@@ -45,7 +45,6 @@ function HeroGpu() {
 
 export default function Home() {
   const { tr, L } = useLang();
-  useEffect(() => { document.title = 'DBM GPU Lab'; });
   return (
     <>
       <section className="hero" id="hero" aria-labelledby="hero-h">

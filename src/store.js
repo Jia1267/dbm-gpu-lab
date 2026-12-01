@@ -15,7 +15,8 @@ export function createStore(initial) {
 }
 
 export function useStore(store, select = (s) => s) {
-  return useSyncExternalStore(store.subscribe, () => select(store.get()));
+  const snap = () => select(store.get());
+  return useSyncExternalStore(store.subscribe, snap, snap); /* same snapshot when pre-rendering on the server */
 }
 
 export const safeGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };

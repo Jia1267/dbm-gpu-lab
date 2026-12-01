@@ -18,7 +18,7 @@ export default function Advisor() {
   const S = useStore(app, (s) => s.S);
   const w = WL[S.wl], a = S.a[S.wl], n = need(S.wl, a);
   const last = useRef(0);
-  useEffect(() => { document.title = tr('GPU Advisor', '选卡向导') + ' · DBM GPU Lab'; last.current = step; });
+  useEffect(() => { last.current = step; });
   const anim = step !== last.current ? 'step-in' : '';
 
   const steps = [tr('Workload', '工作负载'), tr('Requirements', '需求'), tr('Priorities', '优先级'), tr('Recommendation', '推荐')];

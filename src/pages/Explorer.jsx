@@ -28,7 +28,6 @@ export default function Explorer() {
   const [layout, setLayout] = useState('grid');
   const [open, setOpen] = useState(false);
   useEffect(() => { setQ(sp.get('q') || ''); }, [sp]);
-  useEffect(() => { document.title = tr('GPU Explorer', 'GPU 列表') + ' · DBM GPU Lab'; });
 
   const passes = (g, skip) => {
     const qq = q.trim().toLowerCase();

@@ -12,7 +12,6 @@ import { VllmChart, ExtChart, TestCards } from './charts.jsx';
 /* Index of all scenario guides */
 export default function Scenarios() {
   const { tr, L } = useLang();
-  useEffect(() => { document.title = tr('Scenarios', '场景方案') + ' · DBM GPU Lab'; });
   return (
     <>
       <div className="page-head"><div className="wrap"><div className="crumb"><A to="/">{tr('Home', '首页')}</A> / {tr('Scenarios', '场景')}</div><h1>{tr('Scenario guides', '场景方案')}</h1>
@@ -36,7 +35,6 @@ export function Scenario() {
   const [cur, setCur] = useState('how');
   const [model, setModel] = useState('qwen3-8b-fp8');
   const [conc, setConc] = useState(32);
-  useEffect(() => { if (s) document.title = L(s.name) + ' · DBM GPU Lab'; });
   useEffect(() => {
     const on = () => { let c = null; document.querySelectorAll('.sc-sec').forEach((x) => { if (x.getBoundingClientRect().top < 180) c = x.id; }); if (c) setCur(c); };
     window.addEventListener('scroll', on, { passive: true });

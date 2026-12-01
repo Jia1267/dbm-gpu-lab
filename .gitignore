@@ -12,3 +12,4 @@ dist/
 
 # Internal handbook: contains customer survey content, never push
 docs/
+dist-ssr/

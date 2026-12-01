@@ -1,4 +1,6 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect as useLayoutEffectBrowser, useRef, useState } from 'react';
+/* layout effect in the browser, plain effect when pre-rendering on the server */
+const useLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffectBrowser;
 import { createPortal } from 'react-dom';
 
 /* Custom dropdown that replaces the native <select>.
