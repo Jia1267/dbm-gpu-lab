@@ -20,6 +20,7 @@ export const SCENARIOS2 = [
     id: 'img', img: 'wl-img', wl: 'img',
     name: b('AI image generation', 'AI 生图'),
     tagline: b('Run FLUX, SDXL and ComfyUI workflows on your own GPU, with no per-image fees.', '在自己的 GPU 上跑 FLUX、SDXL 和 ComfyUI 工作流，不按张收费。'),
+    kw: b('Stable Diffusion server, ComfyUI hosting, FLUX image API, LoRA training', 'Stable Diffusion 服务器、ComfyUI 云端部署、FLUX 生图 API、LoRA 训练'),
     kpis: [['75', b('images/min · SD 1.5 on RTX 4090', '张/分钟 · RTX 4090 跑 SD 1.5')], ['0.98', b('images/s · SDXL on H100', '张/秒 · H100 跑 SDXL')], ['0.20', b('images/s · FLUX on RTX PRO 6000', '张/秒 · RTX PRO 6000 跑 FLUX')]],
     how: {
       flow: [[b('Prompt', '提示词'), b('A text encoder turns the prompt into numbers the model reads.', '文本编码器把提示词变成模型能读的向量。')], [b('Denoise', '去噪'), b('The model refines noise over 20–50 steps. Time grows with steps and resolution.', '模型用 20–50 步把噪声逐步变成图像，步数和分辨率越高越慢。')], [b('Decode', '解码'), b('A VAE turns the result into pixels.', 'VAE 把结果还原成像素。')]],
@@ -55,6 +56,7 @@ export const SCENARIOS2 = [
     id: 'vgen', img: 'wl-vgen', wl: 'vgen',
     name: b('AI video generation', 'AI 视频生成'),
     tagline: b('Text-to-video and image-to-video with open models like Wan and LTX-Video.', '用 Wan、LTX-Video 等开源模型做文生视频和图生视频。'),
+    kw: b('AI video generation server for Wan, LTX-Video and ComfyUI video workflows', 'AI 视频生成服务器：Wan、LTX-Video、ComfyUI 视频工作流'),
     kpis: [['8.19 GB', b('memory · Wan2.1 1.3B at 480p', '显存 · Wan2.1 1.3B 480p')], ['~4 min', b('5 s 480p clip on RTX 4090', 'RTX 4090 生成 5 秒 480p')], ['3.76', b('videos/min · SVD on H100', '段/分钟 · H100 跑 SVD')]],
     how: {
       flow: [[b('Prompt or image', '提示词或图片'), b('The model reads text and an optional first frame.', '模型读取文字，以及可选的首帧图片。')], [b('Denoise frames', '逐帧去噪'), b('All frames are generated together; memory grows with frames × resolution.', '所有帧一起生成，显存随帧数 × 分辨率增长。')], [b('Decode', '解码'), b('A video VAE turns the result into frames.', '视频 VAE 把结果还原成画面。')]],
@@ -93,6 +95,7 @@ export const SCENARIOS2 = [
     id: 'speech', img: 'wl-speech', wl: 'speech',
     name: b('Speech AI', '语音 AI'),
     tagline: b('Transcription, voice agents and text-to-speech with Whisper and open TTS models.', '用 Whisper 和开源 TTS 模型做转写、语音智能体和语音合成。'),
+    kw: b('Whisper transcription server, speech-to-text API, voice agents, open-source TTS', 'Whisper 转写服务器、语音转文字 API、语音智能体、开源 TTS'),
     kpis: [['17 s', b('13 min of audio · faster-whisper, batched', '13 分钟音频 · faster-whisper 批量')], ['8×', b('faster than the reference Whisper', '比原版 Whisper 快')], ['2.9 GB', b('memory · Whisper large-v2 int8', '显存 · Whisper large-v2 int8')]],
     how: {
       flow: [[b('Speech to text', '语音转文字'), b('Whisper or a similar model transcribes the audio.', 'Whisper 等模型把音频转成文字。')], [b('Understand', '理解'), b('An LLM answers or summarises (voice agents only).', '大模型回答或总结（仅语音智能体需要）。')], [b('Text to speech', '文字转语音'), b('A TTS model speaks the reply.', 'TTS 模型把回复读出来。')]],
@@ -124,6 +127,7 @@ export const SCENARIOS2 = [
     id: 'train', img: 'wl-train', wl: 'train',
     name: b('Training & fine-tuning', '训练与微调'),
     tagline: b('Fine-tune open models with LoRA, or train your own, on dedicated GPUs.', '用 LoRA 微调开源模型，或在独享 GPU 上训练自己的模型。'),
+    kw: b('Fine-tune Llama or Qwen, LoRA and QLoRA training, PyTorch GPU server', '微调 Llama / Qwen、LoRA 和 QLoRA 训练、PyTorch GPU 服务器'),
     kpis: [['1,866', b('img/s · ResNet-50 on H100 PCIe', '张/秒 · H100 PCIe 跑 ResNet-50')], ['2.0×', b('H100 PCIe vs RTX A6000', 'H100 PCIe 对比 RTX A6000')], ['1,301', b('img/s · RTX 4090', '张/秒 · RTX 4090')]],
     how: {
       flow: [[b('Weights', '权重'), b('2 bytes per parameter at FP16.', 'FP16 每个参数 2 字节。')], [b('Gradients + optimizer', '梯度 + 优化器'), b('Full fine-tuning with Adam adds about 14 bytes per parameter more.', '用 Adam 全量微调，每个参数还要再加约 14 字节。')], [b('Activations', '激活值'), b('Grow with batch size and sequence length.', '随批量和序列长度增长。')]],
@@ -155,6 +159,7 @@ export const SCENARIOS2 = [
     id: 'cv', img: 'wl-cv', wl: 'cv',
     name: b('Computer vision', '计算机视觉'),
     tagline: b('Detection, tracking and video analytics for cameras, factories and retail.', '摄像头、工厂、零售场景的检测、跟踪和视频分析。'),
+    kw: b('YOLO object detection, tracking, video analytics for IP cameras', 'YOLO 目标检测、目标跟踪、摄像头视频分析'),
     kpis: [['1.5 ms', b('YOLO11n per image on T4', 'T4 上 YOLO11n 每张')], ['1,899', b('FPS · PeopleNet on RTX PRO 6000', 'FPS · RTX PRO 6000 跑 PeopleNet')], ['~63', b('1080p30 cameras at that rate', '按此速率约可接 1080p30 摄像头')]],
     how: {
       flow: [[b('Decode', '解码'), b('NVDEC decodes camera streams on the GPU.', 'NVDEC 在 GPU 上解码摄像头视频流。')], [b('Infer', '推理'), b('TensorRT runs the detector on each frame.', 'TensorRT 对每一帧做检测。')], [b('Track and act', '跟踪与输出'), b('A tracker links detections; results go to alerts or a database.', '跟踪器把检测结果串起来，再输出到告警或数据库。')]],
@@ -186,6 +191,7 @@ export const SCENARIOS2 = [
     id: 'render', img: 'wl-render', wl: 'render',
     name: b('3D rendering', '3D 渲染'),
     tagline: b('GPU rendering for Blender Cycles, V-Ray, Octane and Redshift.', 'Blender Cycles、V-Ray、Octane、Redshift 的 GPU 渲染。'),
+    kw: b('Blender render server, cloud render farm, V-Ray, Octane and Redshift GPU rendering', 'Blender 渲染服务器、云渲染、V-Ray / Octane / Redshift GPU 渲染'),
     kpis: [['14,263', b('Blender score · RTX 5090', 'Blender 分 · RTX 5090')], ['1.3×', b('RTX 5090 vs RTX 4090', 'RTX 5090 对比 RTX 4090')], ['2.9×', b('RTX 5090 vs RTX A6000', 'RTX 5090 对比 RTX A6000')]],
     how: {
       flow: [[b('Load the scene', '加载场景'), b('Geometry and textures must fit in GPU memory.', '模型和贴图要能放进显存。')], [b('Trace rays', '光线追踪'), b('RT cores speed up ray tests; CUDA cores shade.', 'RT 核心加速光线求交，CUDA 核心负责着色。')], [b('Denoise', '降噪'), b('An AI denoiser cleans up fewer samples.', 'AI 降噪器用更少的采样得到干净的画面。')]],
@@ -217,6 +223,7 @@ export const SCENARIOS2 = [
     id: 'game', img: 'wl-game', wl: 'game',
     name: b('Gaming & cloud gaming', '游戏与云游戏'),
     tagline: b('Cloud gaming, game streaming and game-server rendering on GeForce-class GPUs.', '用 GeForce 级 GPU 做云游戏、游戏串流和服务器端渲染。'),
+    kw: b('Cloud gaming server, remote gaming PC, Parsec game streaming', '云游戏服务器、远程游戏电脑、Parsec 游戏串流'),
     kpis: [['14,636', b('3DMark Steel Nomad · RTX 5090', '3DMark Steel Nomad · RTX 5090')], ['3,178', b('RTX 5060', 'RTX 5060')], ['12', b('NVENC sessions on GeForce', 'GeForce 的 NVENC 并发路数')]],
     how: {
       flow: [[b('Render', '渲染'), b('The game runs on the server GPU.', '游戏在服务器 GPU 上运行。')], [b('Encode', '编码'), b('NVENC compresses each frame to H.264, HEVC or AV1.', 'NVENC 把每一帧压成 H.264、HEVC 或 AV1。')], [b('Stream', '串流'), b('Sunshine, Parsec or your own client delivers it to players.', 'Sunshine、Parsec 或自研客户端推给玩家。')]],
@@ -248,6 +255,7 @@ export const SCENARIOS2 = [
     id: 'cad', img: 'wl-cad', wl: 'cad',
     name: b('Remote workstation & CAD', '远程工作站与 CAD'),
     tagline: b('Cloud desktops for SOLIDWORKS, Revit, CATIA and Maya with workstation GPUs.', '用工作站 GPU 搭建跑 SOLIDWORKS、Revit、CATIA、Maya 的云桌面。'),
+    kw: b('Cloud workstation for SOLIDWORKS, Revit, CATIA and Maya; remote CAD desktop', 'SOLIDWORKS / Revit / CATIA / Maya 云工作站、远程 CAD 桌面'),
     kpis: [['372.6', b('SPECviewperf SOLIDWORKS · RTX A6000', 'SPECviewperf SOLIDWORKS · RTX A6000')], ['313.3', b('RTX A5000', 'RTX A5000')], ['∞', b('NVENC sessions on RTX PRO cards', 'RTX PRO 的 NVENC 路数不限')]],
     how: {
       flow: [[b('App on the server', '软件在服务器上'), b('CAD runs on a Windows VM with a workstation GPU.', 'CAD 软件跑在带工作站 GPU 的 Windows 虚拟机里。')], [b('Encode the screen', '编码屏幕'), b('The GPU encodes the desktop in real time.', 'GPU 实时编码桌面画面。')], [b('Remote client', '远程客户端'), b('Users connect with RDP, Parsec, HP Anyware or similar.', '用户用 RDP、Parsec、HP Anyware 等连接。')]],
@@ -279,6 +287,7 @@ export const SCENARIOS2 = [
     id: 'data', img: 'wl-data', wl: 'data',
     name: b('Data science & notebooks', '数据科学与 Notebook'),
     tagline: b('GPU-accelerated pandas, scikit-learn and Jupyter notebooks.', 'GPU 加速的 pandas、scikit-learn 和 Jupyter Notebook。'),
+    kw: b('GPU pandas with RAPIDS cuDF, GPU XGBoost, Jupyter GPU server', 'RAPIDS cuDF 加速 pandas、GPU XGBoost、Jupyter GPU 服务器'),
     kpis: [['50×', b('pandas speed-up with cuDF on L4', 'L4 上 cuDF 加速 pandas')], ['~150×', b('on Grace Hopper', 'Grace Hopper 上')], ['0', b('code changes needed', '无需改代码')]],
     how: {
       flow: [[b('Load', '加载'), b('Data is read into GPU memory.', '数据读入显存。')], [b('Transform', '处理'), b('cudf.pandas runs joins and group-bys on the GPU.', 'cudf.pandas 在 GPU 上做 join 和 group-by。')], [b('Model', '建模'), b('cuML, XGBoost or PyTorch train on the same GPU.', 'cuML、XGBoost 或 PyTorch 在同一张卡上训练。')]],
@@ -316,6 +325,7 @@ export const SCENARIOS2 = [
     id: 'bio', img: 'wl-bio', wl: 'bio',
     name: b('Life sciences', '生命科学'),
     tagline: b('Molecular dynamics, protein structure prediction and genomics on GPUs.', '用 GPU 做分子动力学、蛋白质结构预测和基因组分析。'),
+    kw: b('GROMACS, AMBER, AlphaFold and molecular dynamics GPU servers', 'GROMACS、AMBER、AlphaFold、分子动力学 GPU 服务器'),
     kpis: [['1,639', b('ns/day · AMBER DHFR on RTX 4090', 'ns/天 · RTX 4090 跑 AMBER DHFR')], ['24×', b('AMBER, 2 × H100 vs a CPU node', 'AMBER：2 × H100 对比 CPU 节点')], ['30×', b('AMBER, 2 × RTX PRO 6000', 'AMBER：2 × RTX PRO 6000')]],
     how: {
       flow: [[b('Prepare', '准备'), b('Build the system: protein, water, ions.', '搭建体系：蛋白质、水、离子。')], [b('Simulate', '模拟'), b('The GPU integrates forces billions of times.', 'GPU 进行数十亿次力的积分计算。')], [b('Analyse', '分析'), b('Trajectories are analysed on CPU or GPU.', '在 CPU 或 GPU 上分析轨迹。')]],
@@ -347,6 +357,7 @@ export const SCENARIOS2 = [
     id: 'robot', img: 'wl-robot', wl: 'robot',
     name: b('Robotics & simulation', '机器人与仿真'),
     tagline: b('Isaac Sim, ROS 2 and synthetic data for robots and self-driving.', '用 Isaac Sim、ROS 2 和合成数据开发机器人和自动驾驶。'),
+    kw: b('Isaac Sim server, ROS 2 simulation, synthetic data generation', 'Isaac Sim 服务器、ROS 2 仿真、合成数据生成'),
     kpis: [['16 GB', b('minimum GPU memory for Isaac Sim', 'Isaac Sim 最低显存')], ['186.9', b('FPS · warehouse scene, RTX PRO 6000', 'FPS · 仓库场景，RTX PRO 6000')], ['40', b('synthetic images/s · RTX PRO 6000', '合成图像/秒 · RTX PRO 6000')]],
     how: {
       flow: [[b('Build the world', '搭建场景'), b('USD scenes with robots, sensors and props.', '用 USD 搭建机器人、传感器和环境。')], [b('Simulate', '仿真'), b('PhysX runs physics; RTX renders cameras and lidar.', 'PhysX 算物理，RTX 渲染摄像头和激光雷达。')], [b('Train or test', '训练或测试'), b('Feed ROS 2 stacks or generate labelled data.', '接入 ROS 2，或生成带标注的数据。')]],
@@ -381,6 +392,7 @@ export const SCENARIOS2 = [
     id: 'hpc', img: 'wl-hpc', wl: 'hpc',
     name: b('Scientific computing', '科学计算'),
     tagline: b('CFD, weather, physics and chemistry codes that run on CUDA.', '跑在 CUDA 上的流体、气象、物理和化学计算。'),
+    kw: b('CFD, weather and physics codes on CUDA; FP64 double-precision GPU servers', 'CUDA 流体、气象和物理计算；FP64 双精度 GPU 服务器'),
     kpis: [['93×', b('Chroma, 2 × H100 vs a CPU node', 'Chroma：2 × H100 对比 CPU 节点')], ['21×', b('MILC, 2 × H100', 'MILC：2 × H100')], ['14×', b('Quantum ESPRESSO, 8 × H100', 'Quantum ESPRESSO：8 × H100')]],
     how: {
       flow: [[b('Discretise', '离散化'), b('The problem becomes a mesh, grid or particle set.', '把问题变成网格、格点或粒子。')], [b('Solve', '求解'), b('Thousands of GPU cores update it in parallel.', '上千个 GPU 核心并行更新。')], [b('Output', '输出'), b('Results go to files for analysis.', '结果写入文件供分析。')]],

@@ -12,6 +12,7 @@ const FIRST = [
     id: 'llm', img: 'wl-llm', wl: 'llm',
     name: b('LLM inference', '大模型推理'),
     tagline: b('Run open models on your own GPU: private, predictable cost, no per-token bill.', '在自己的 GPU 上跑开源模型：数据私有、成本可控、不按 token 计费。'),
+    kw: b('Private ChatGPT-style chat, LLM API server, Ollama or vLLM hosting, RAG knowledge base, coding assistant', '私有化部署大模型、自建 ChatGPT、Ollama / vLLM 服务器、RAG 知识库、本地编程助手'),
     kpis: [['144', b('tok/s · Qwen3-8B on RTX 5090', 'tok/s · RTX 5090 跑 Qwen3-8B')], ['2,890', b('tok/s · 32 users on one RTX 5090', 'tok/s · 一张 RTX 5090 服务 32 人')], ['< 0.5 s', b('first token in a customer case', '客户案例的首 token 延迟')]],
     how: {
       flow: [[b('Weights', '模型权重'), b('Parameters × bits ÷ 8. A 14B model is ~28 GB at FP16, ~7 GB at 4-bit.', '参数量 × 位数 ÷ 8。14B 模型 FP16 约 28 GB，4-bit 约 7 GB。')], [b('KV cache', 'KV 缓存'), b('Grows with context length × users. Size for peak load, not one chat.', '随上下文长度 × 用户数增长。按高峰算，不是按一次对话算。')], [b('Headroom', '余量'), b('Keep 20–30% free for the runtime and bursts.', '留 20–30% 给运行时和突发请求。')]],
@@ -40,9 +41,9 @@ const FIRST = [
     },
     test: { kind: 'vllm' },
     cases: [
-      { t: b('AI app company: private agent platform', 'AI 应用公司：私有智能体平台'), gpu: 'rtx-a6000', stack: 'vLLM · Qwen3.5-27B GPTQ-Int4', res: [b('First token < 500 ms', '首 token < 500 ms'), '40–50 tok/s', b('168 h, zero failures', '连续 168 小时零故障')], note: b('Moved off per-token cloud billing.', '从按 token 计费的云 API 迁出。') },
-      { t: b('Enterprise knowledge base (RAG)', '企业知识库（RAG）'), gpu: null, stack: 'vLLM · gpt-oss-20b · Qwen3-Embedding-8B · bge-reranker · Dify', res: [b('1.5–2.5 s average answer', '平均回答 1.5–2.5 秒'), b('P99 < 3.5 s', 'P99 < 3.5 秒'), b('5–8 concurrent users', '5–8 人并发')], note: b('LLM, embedding and reranker on one server.', '大模型、向量和重排序模型放在同一台服务器。') },
-      { t: b('Dev team: local coding assistant', '研发团队：本地编程助手'), gpu: 'rtx-pro-6000', stack: 'vLLM · GLM-4.7-Flash', res: [b('1–2 s average', '平均 1–2 秒'), b('P99 < 3 s', 'P99 < 3 秒'), b('Code never leaves', '代码不出服务器')], note: null },
+      { t: b('AI app company: private agent platform', 'AI 应用公司：私有智能体平台'), need: b('A private agent platform without per-token cloud API bills', '做私有智能体平台，不想再按 token 付云 API 的钱'), gpu: 'rtx-a6000', stack: 'vLLM · Qwen3.5-27B GPTQ-Int4', res: [b('First token < 500 ms', '首 token < 500 ms'), '40–50 tok/s', b('168 h, zero failures', '连续 168 小时零故障')], note: b('Moved off per-token cloud billing.', '从按 token 计费的云 API 迁出。') },
+      { t: b('Enterprise knowledge base (RAG)', '企业知识库（RAG）'), need: b('An internal knowledge base with the LLM, embedding and reranker on one server', '企业内部知识库，大模型、向量和重排序模型放在一台服务器上'), gpu: null, stack: 'vLLM · gpt-oss-20b · Qwen3-Embedding-8B · bge-reranker · Dify', res: [b('1.5–2.5 s average answer', '平均回答 1.5–2.5 秒'), b('P99 < 3.5 s', 'P99 < 3.5 秒'), b('5–8 concurrent users', '5–8 人并发')], note: b('LLM, embedding and reranker on one server.', '大模型、向量和重排序模型放在同一台服务器。') },
+      { t: b('Dev team: local coding assistant', '研发团队：本地编程助手'), need: b('A coding assistant for the team, with code that never leaves the server', '给团队用的编程助手，代码不能离开自己的服务器'), gpu: 'rtx-pro-6000', stack: 'vLLM · GLM-4.7-Flash', res: [b('1–2 s average', '平均 1–2 秒'), b('P99 < 3 s', 'P99 < 3 秒'), b('Code never leaves', '代码不出服务器')], note: null },
     ],
     faq: [
       [b('Can I run GPT-4 or Claude myself?', '能自己部署 GPT-4 或 Claude 吗？'), b('No, those are API-only. Use open models such as Qwen, Llama, GLM or DeepSeek.', '不能，它们只提供 API。可以用 Qwen、Llama、GLM、DeepSeek 等开源模型。')],
@@ -57,6 +58,7 @@ const FIRST = [
     id: 'vgpu', img: 'wl-cad', wl: 'cad',
     name: b('GPU virtualization', 'GPU 虚拟化'),
     tagline: b('Share one GPU across several users or virtual machines, or give each one a whole card.', '让一张 GPU 给多个用户或虚拟机共用，或者每台各占一整张卡。'),
+    kw: b('vGPU cloud desktops, one GPU shared by several VMs, MIG slices, GPU passthrough on Proxmox or ESXi', 'vGPU 云桌面、一张卡给多台虚拟机用、MIG 切分、Proxmox / ESXi 显卡直通'),
     kpis: [['4', b('ways to split or assign a GPU', '种切分或分配 GPU 的方式')], ['6', b('CAD workstations on one RTX A6000', '台 CAD 工作站共用一张 RTX A6000')], ['10', b('Windows VMs on one A40', '台 Windows 虚拟机共用一张 A40')]],
     how: {
       methods: [
@@ -89,9 +91,9 @@ const FIRST = [
       ],
     },
     cases: [
-      { t: b('Architecture firm: six design workstations', '建筑公司：6 台设计工作站'), gpu: 'rtx-a6000', stack: 'Proxmox VE · Windows · vGPU profile A6000-8Q', res: [b('6 VMs × 8 GB', '6 台 × 8 GB'), b('14 light VMs without GPU', '另有 14 台无 GPU 轻量虚拟机')], note: null },
-      { t: b('GPU VPS platform: one GPU per tenant', 'GPU 云平台：每个租户一张卡'), gpu: null, stack: 'KVM · IOMMU + VFIO passthrough', res: [b('Each tenant picks its own OS and driver', '每个租户自选系统和驱动')], note: null },
-      { t: b('Streaming team: five creator desktops', '直播团队：5 个主播桌面'), gpu: null, stack: 'Windows · OBS · TikTok LIVE Studio · Sunshine', res: [b('From 3 to 5 creators', '从 3 个主播扩到 5 个')], note: null, link: '/scenarios/streaming' },
+      { t: b('Architecture firm: six design workstations', '建筑公司：6 台设计工作站'), need: b('Six design workstations with fixed GPU memory, plus light VMs for office work', '6 台显存固定的设计工作站，外加不需要 GPU 的办公虚拟机'), gpu: 'rtx-a6000', stack: 'Proxmox VE · Windows · vGPU profile A6000-8Q', res: [b('6 VMs × 8 GB', '6 台 × 8 GB'), b('14 light VMs without GPU', '另有 14 台无 GPU 轻量虚拟机')], note: null },
+      { t: b('GPU VPS platform: one GPU per tenant', 'GPU 云平台：每个租户一张卡'), need: b('Rent out whole GPUs, with each tenant choosing their own OS and driver', '把整张卡租给客户，每个租户自选系统和驱动'), gpu: null, stack: 'KVM · IOMMU + VFIO passthrough', res: [b('Each tenant picks its own OS and driver', '每个租户自选系统和驱动')], note: null },
+      { t: b('Streaming team: five creator desktops', '直播团队：5 个主播桌面'), need: b('Cloud desktops for a streaming team growing from 3 to 5 creators', '直播团队从 3 个主播扩到 5 个，需要云端直播桌面'), gpu: null, stack: 'Windows · OBS · TikTok LIVE Studio · Sunshine', res: [b('From 3 to 5 creators', '从 3 个主播扩到 5 个')], note: null, link: '/scenarios/streaming' },
     ],
     faq: [
       [b('Which needs a paid licence?', '哪种方式要付授权费？'), b('Only NVIDIA vGPU. MIG, passthrough and Hyper-V GPU-PV need no extra NVIDIA licence; Windows licensing still applies.', '只有 NVIDIA vGPU 要。MIG、直通和 Hyper-V GPU-PV 不需要额外的 NVIDIA 授权，但 Windows 授权照常需要。')],
@@ -106,6 +108,7 @@ const FIRST = [
     id: 'streaming', img: 'wl-video', wl: 'video',
     name: b('Live streaming & transcoding', '直播与转码'),
     tagline: b('Cloud OBS, 24/7 restreaming and adaptive-bitrate transcoding. Check NVENC and bandwidth before raw GPU power.', '云端 OBS、7×24 转推和多码率转码。选卡先看 NVENC 和带宽，再看 GPU 算力。'),
+    kw: b('Live streaming server, cloud OBS, 24/7 restreaming to YouTube or TikTok, multi-stream FFmpeg NVENC transcoding, HLS adaptive bitrate', '直播服务器、云端 OBS 推流、7×24 无人直播转推 YouTube / TikTok、FFmpeg NVENC 多路转码、HLS 多码率'),
     kpis: [['8', b('encode sessions to plan per GeForce card such as the RTX 5090', '路编码：RTX 5090 等 GeForce 卡按此规划')], ['67–76', b('fps per feed in our 10-feed RTX 5090 test (50 needed)', 'fps 每路：RTX 5090 实测 10 路（只需 50）')], ['$' + usd('rtx-5060'), b('/mo on a 24-month term · RTX 5060 GPU VPS', '/月（24 月付）· RTX 5060 云服务器')]],
     how: {
       flow: [[b('Input', '输入'), b('Live source, e.g. 1080p from OBS or a camera.', '直播源，例如 OBS 或摄像头的 1080p。')], [b('Decode · scale · encode', '解码 · 缩放 · 编码'), b('NVDEC, GPU scaling and NVENC do the heavy work.', 'NVDEC、GPU 缩放和 NVENC 承担主要负载。')], [b('Outputs', '输出'), b('One encode per rendition: 1080p, 720p, 480p…', '每个码率档一路编码：1080p、720p、480p……')]],
@@ -150,10 +153,10 @@ const FIRST = [
       ],
     },
     cases: [
-      { t: b('Live TV transcoding', '电视直播转码'), gpu: 'rtx-5090', stack: 'FFmpeg · NVENC', res: [b('10 feeds, real time', '10 路实时')], note: null },
-      { t: b('ABR streaming: 8 feeds × 5 renditions', '多码率直播：8 路 × 5 档'), gpu: 'a40', stack: 'FFmpeg · origin server', res: [b('40 encode outputs', '40 路编码输出'), b('48-hour trial, 1 Gbps port', '48 小时试用，1 Gbps 端口')], note: b('Old encoder hit full load and stopped producing segments.', '原编码器满载，停止输出切片。') },
-      { t: b('24/7 channels: 15 → 30', '7×24 频道：15 → 30 路'), gpu: 'rtx-a5000', stack: 'Windows · H.264 / HEVC in · 480p30 out', res: [b('15–17 channels today', '目前 15–17 路'), b('Planning 30', '计划扩到 30 路')], note: null },
-      { t: b('Creator desktops', '主播桌面'), gpu: null, stack: 'OBS · TikTok LIVE Studio · Sunshine', res: [b('6 encodes for 3 creators', '3 个主播 6 路编码'), b('10 for 5', '5 个主播 10 路')], note: b('Planning figures, not a measured test.', '规划值，不是实测。') },
+      { t: b('Live TV transcoding', '电视直播转码'), need: b('Transcode 10 live TV feeds at 1080p50 in real time on one server', '一台服务器实时转码 10 路 1080p50 电视直播'), gpu: 'rtx-5090', stack: 'FFmpeg · NVENC', res: [b('10 feeds, real time', '10 路实时')], note: null },
+      { t: b('ABR streaming: 8 feeds × 5 renditions', '多码率直播：8 路 × 5 档'), need: b('The old encoder hit full load and stopped producing segments; 8 feeds × 5 renditions needed', '原编码服务器满载、停止输出切片，需要 8 路输入 × 5 档输出'), gpu: 'a40', stack: 'FFmpeg · origin server', res: [b('40 encode outputs', '40 路编码输出'), b('48-hour trial, 1 Gbps port', '48 小时试用，1 Gbps 端口')], note: b('Old encoder hit full load and stopped producing segments.', '原编码器满载，停止输出切片。') },
+      { t: b('24/7 channels: 15 → 30', '7×24 频道：15 → 30 路'), need: b('24/7 channels that cannot stop, growing from 15–17 to 30 on a new machine', '频道 7×24 不能停，要从 15–17 路扩到 30 路并换新机器'), gpu: 'rtx-a5000', stack: 'Windows · H.264 / HEVC in · 480p30 out', res: [b('15–17 channels today', '目前 15–17 路'), b('Planning 30', '计划扩到 30 路')], note: null },
+      { t: b('Creator desktops', '主播桌面'), need: b('Shared cloud desktops for 3–5 TikTok creators', '3–5 个 TikTok 主播共用的云端直播桌面'), gpu: null, stack: 'OBS · TikTok LIVE Studio · Sunshine', res: [b('6 encodes for 3 creators', '3 个主播 6 路编码'), b('10 for 5', '5 个主播 10 路')], note: b('Planning figures, not a measured test.', '规划值，不是实测。') },
     ],
     faq: [
       [b('Do I need a GPU just to forward a stream?', '只转发直播流需要 GPU 吗？'), b('Not always. Forwarding or repackaging keeps the encoded video; a GPU is needed to decode, re-encode or render.', '不一定。转发或重新封装不改编码；需要解码、重新编码或渲染时才要 GPU。')],

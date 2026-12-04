@@ -4,7 +4,7 @@ import { useLang } from '../i18n.jsx';
 import { preset } from '../state.js';
 import { G } from '../data/gpus.js';
 import { SCENARIOS, SC } from '../data/scenarios.js';
-import { shortTerm } from '../data/scenarios2.js';
+import { SPEC, shortTerm } from '../data/scenarios2.js';
 import { VLLM, BENCH_SRC } from '../data/bench.js';
 import { Ico, A, St, img } from '../ui.jsx';
 import { VllmChart, ExtChart, TestCards } from './charts.jsx';
@@ -32,7 +32,7 @@ export function Scenario() {
   const { id } = useParams();
   const { tr, L, p } = useLang();
   const s = SC(id);
-  const [cur, setCur] = useState('how');
+  const [cur, setCur] = useState('pick');
   const [model, setModel] = useState('qwen3-8b-fp8');
   const [conc, setConc] = useState(32);
   useEffect(() => {
@@ -44,7 +44,8 @@ export function Scenario() {
 
   const cases = s.cases || [];
   const hasCases = cases.length > 0;
-  const tabs = [['how', tr('How it works', '原理')], ['pick', tr('Which GPU', '选型')], ['test', tr('Test data', '测试数据')], ...(hasCases ? [['cases', tr('Cases', '案例')]] : []), ['faq', 'FAQ']];
+  /* Practical first: which GPU, what customers did, measured data; how it works comes after */
+  const tabs = [['pick', tr('Which GPU', '选型')], ...(hasCases ? [['cases', tr('Cases', '案例')]] : []), ['test', tr('Test data', '测试数据')], ['how', tr('How it works', '原理')], ['faq', 'FAQ']];
   const go = (e, k) => { e.preventDefault(); document.getElementById(k)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
 
   return (
@@ -54,6 +55,7 @@ export function Scenario() {
           <div className="crumb"><A to="/">{tr('Home', '首页')}</A> / <A to="/scenarios">{tr('Scenarios', '场景')}</A> / {L(s.name)}</div>
           <h1>{L(s.name)}</h1>
           <p className="lede">{L(s.tagline)}</p>
+          {s.kw && <p className="sc-kw">{tr('Used for: ', '常见需求：')}{L(s.kw)}</p>}
           <div className="hero-ctas" style={{ marginTop: 24 }}><A to="/advisor/2" className="btn btn-primary" onClick={() => preset(s.wl, s.id === 'streaming' ? { out: 'live' } : undefined)}>{tr('Size my setup', '估算我的配置')} <Ico id="i-arrow" /></A><a href="#pick" className="btn btn-dark-line" onClick={(e) => go(e, 'pick')}>{tr('Which GPU', '选哪张卡')}</a></div>
           <div className="sc-kpis">{s.kpis.map(([v, l]) => <div key={v}><b>{v}</b><span>{L(l)}</span></div>)}</div>
         </div>
@@ -63,13 +65,6 @@ export function Scenario() {
       <nav className="sc-tabs" aria-label={tr('On this page', '本页导航')}><div className="wrap">{tabs.map(([k, t]) => <a key={k} href={'#' + k} className={cur === k ? 'cur' : ''} onClick={(e) => go(e, k)}>{t}</a>)}</div></nav>
 
       <div className="wrap">
-        <section className="sc-sec" id="how"><h2>{tr('How it works', '原理')}</h2>
-          {s.how.flow && <div className="sc-flow">{s.how.flow.map(([t, d], i) => <div className="sc-step" key={i}><i>0{i + 1}</i><b>{L(t)}</b><span>{L(d)}</span></div>)}</div>}
-          {s.how.cards && <div className="sc-grid" style={{ marginTop: 16 }}>{s.how.cards.map(([t, d], i) => <div className="panel sc-card" key={i}><h3>{L(t)}</h3><p>{L(d)}</p></div>)}</div>}
-          {s.how.methods && <div className="panel sc-table"><table><thead><tr><th>{tr('Method', '方式')}</th><th>{tr('How it shares', '共享方式')}</th><th>{tr('Isolation', '隔离')}</th><th>{tr('Licence', '授权')}</th><th>{tr('Platform', '平台')}</th><th>{tr('Best for', '适合')}</th></tr></thead>
-            <tbody>{s.how.methods.map((m) => <tr key={m.k}><td><b>{L(m.n)}</b></td><td>{L(m.d)}</td><td>{L(m.iso)}</td><td>{L(m.lic)}</td><td className="m" style={{ whiteSpace: 'normal' }}>{m.os}</td><td>{L(m.best)}</td></tr>)}</tbody></table></div>}
-        </section>
-
         <section className="sc-sec" id="pick"><h2>{tr('Which GPU', '选型')}</h2>
           <div className="panel sc-table"><table><thead><tr>{s.pick.cols.map((c, i) => <th key={i}>{L(c)}</th>)}</tr></thead>
             <tbody>{s.pick.rows.map((r, i) => <tr key={i}><td>{L(r[0])}</td><td className="m" style={{ whiteSpace: 'normal' }}>{L(r[1])}</td><td><GpuLinks ids={r[2]} /></td></tr>)}</tbody></table></div>
@@ -87,6 +82,19 @@ export function Scenario() {
           <p className="sc-note">{tr('List prices seen in November 2026; promotions excluded. Check ', '2026 年 11 月的标价，不含促销。以 ')}<a className="link" href={s.pick.src} target="_blank" rel="noopener">GPU Mart <Ico id="i-ext" /></a>{tr(' for current pricing.', ' 当前价格为准。')}</p>
         </section>
 
+        {hasCases && <section className="sc-sec" id="cases"><h2>{tr('Customer cases', '客户案例')}</h2>
+          <p className="sc-note" style={{ marginTop: -8, marginBottom: 20 }}>{tr('What the customer needed, what they chose, and what happened.', '客户要做什么、选了什么、结果怎样。')}</p>
+          <div className="sc-grid">{cases.map((c, i) => (
+            <div className="panel sc-case" key={i}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'flex-start' }}><h3>{L(c.t)}</h3><St t={c.draft ? 'draft' : 'cust'} /></div>
+              <ol className="sc-story">
+                {c.need && <li><span>{tr('Needed', '需求')}</span><p>{L(c.need)}</p></li>}
+                <li><span>{tr('Setup', '选的配置')}</span><p>{c.gpu && <><A className="link" to={'/gpu/' + c.gpu}>{G(c.gpu).name}</A><br /></>}<span className="mono" style={{ fontSize: 13 }}>{c.stack}</span>{c.gpu && SPEC[c.gpu] && <><br /><span className="sc-note">{tr(`Matching GPU Mart plan today: ${L(SPEC[c.gpu][0])}, from $${SPEC[c.gpu][1]}/mo`, `GPU Mart 现在对应的套餐：${L(SPEC[c.gpu][0])}，$${SPEC[c.gpu][1]}/月起`)}</span></>}</p></li>
+                <li><span>{tr('Result', '结果')}</span><div><div className="res">{c.res.map((r, j) => <span key={j}>{L(r)}</span>)}</div>{c.note && <p className="sc-note" style={{ marginTop: 8 }}>{L(c.note)}</p>}</div></li>
+              </ol>
+              {c.link && <A className="link" to={c.link} style={{ fontSize: 14 }}>{tr('See streaming guide', '查看直播方案')} <Ico id="i-arrow" /></A>}</div>
+          ))}</div>
+        </section>}
+
         <section className="sc-sec" id="test"><h2>{tr('Test data', '测试数据')}</h2>
           {s.test.kind === 'vllm' ? <>
             <div className="sc-bench-top"><div><h3>{tr('vLLM throughput, total tokens/s', 'vLLM 总吞吐量（tokens/s）')}</h3><p>{tr('1,024 input / 512 output tokens · higher is better', '输入 1,024 / 输出 512 tokens · 越高越好')}</p></div>
@@ -102,15 +110,12 @@ export function Scenario() {
           </>}
         </section>
 
-        {hasCases && <section className="sc-sec" id="cases"><h2>{tr('Customer cases', '客户案例')}</h2>
-          <div className="sc-grid">{cases.map((c, i) => (
-            <div className="panel sc-case" key={i}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'flex-start' }}><h3>{L(c.t)}</h3><St t={c.draft ? 'draft' : 'cust'} /></div>
-              <dl>{c.gpu && <><dt>GPU</dt><dd><A className="link" to={'/gpu/' + c.gpu}>{G(c.gpu).name}</A></dd></>}<dt>{tr('Stack', '软件')}</dt><dd className="mono" style={{ fontSize: 13 }}>{c.stack}</dd></dl>
-              <div className="res">{c.res.map((r, j) => <span key={j}>{L(r)}</span>)}</div>
-              {c.note && <p className="sc-note" style={{ marginTop: 0 }}>{L(c.note)}</p>}
-              {c.link && <A className="link" to={c.link} style={{ fontSize: 14 }}>{tr('See streaming guide', '查看直播方案')} <Ico id="i-arrow" /></A>}</div>
-          ))}</div>
-        </section>}
+        <section className="sc-sec" id="how"><h2>{tr('How it works', '原理')}</h2>
+          {s.how.flow && <div className="sc-flow">{s.how.flow.map(([t, d], i) => <div className="sc-step" key={i}><i>0{i + 1}</i><b>{L(t)}</b><span>{L(d)}</span></div>)}</div>}
+          {s.how.cards && <div className="sc-grid" style={{ marginTop: 16 }}>{s.how.cards.map(([t, d], i) => <div className="panel sc-card" key={i}><h3>{L(t)}</h3><p>{L(d)}</p></div>)}</div>}
+          {s.how.methods && <div className="panel sc-table"><table><thead><tr><th>{tr('Method', '方式')}</th><th>{tr('How it shares', '共享方式')}</th><th>{tr('Isolation', '隔离')}</th><th>{tr('Licence', '授权')}</th><th>{tr('Platform', '平台')}</th><th>{tr('Best for', '适合')}</th></tr></thead>
+            <tbody>{s.how.methods.map((m) => <tr key={m.k}><td><b>{L(m.n)}</b></td><td>{L(m.d)}</td><td>{L(m.iso)}</td><td>{L(m.lic)}</td><td className="m" style={{ whiteSpace: 'normal' }}>{m.os}</td><td>{L(m.best)}</td></tr>)}</tbody></table></div>}
+        </section>
 
         <section className="sc-sec sc-faq" id="faq"><h2>FAQ</h2>
           {s.faq.map(([q, a], i) => <details key={i}><summary>{L(q)}</summary><p>{L(a)}</p></details>)}

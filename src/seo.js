@@ -24,7 +24,7 @@ export function meta(route) {
   if (seg[0] === 'scenarios' && seg[1] && SC(seg[1])) {
     const s = SC(seg[1]);
     title = zh ? `${L(s.name)}：GPU 服务器选型指南` : `${L(s.name)}: GPU server guide`;
-    desc = L(s.tagline);
+    desc = L(s.tagline) + (s.kw ? ' ' + (zh ? '常见需求：' : 'Used for: ') + L(s.kw) + (zh ? '。' : '.') : '');
     crumbs.push([zh ? '场景' : 'Scenarios', zh ? '/zh/scenarios' : '/scenarios'], [L(s.name), route]);
     if (s.faq && s.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map(([q, a]) => ({ '@type': 'Question', name: L(q), acceptedAnswer: { '@type': 'Answer', text: L(a) } })) });
   } else if (seg[0] === 'gpu' && seg[1] && G(seg[1])) {
