@@ -10,6 +10,7 @@ import { VLLM, OLLAMA } from '../data/bench.js';
 import { EXT, NVENC } from '../data/ext.js';
 import { SPEC, shortTerm } from '../data/scenarios2.js';
 import { SCENARIOS } from '../data/scenarios.js';
+import Measured, { measuredOf } from './Measured.jsx';
 
 /* Where this GPU appears in the scenario guides: recommended rows, customer cases, tests */
 function guidesOf(id) {
@@ -74,8 +75,8 @@ export default function Detail() {
     [tr('FP32 peak', 'FP32 峰值'), g.fp32 != null ? `${g.fp32} TFLOPS` : tr('Not published', '未公布')], [tr('FP64 peak', 'FP64 峰值'), g.fp64 != null ? `${g.fp64} TFLOPS` : tr('Low (consumer / workstation ratio)', '低（消费级 / 工作站比例）')], [tr('Max power', '最大功耗'), `${g.tdp} W`], [tr('Interface', '接口'), g.pcie], [tr('Form factor', '外形'), g.slots], [tr('Cooling', '散热'), g.cool], [tr('NVENC encoder', 'NVENC 编码器'), nv ? (nv[0] ? `${nv[0]} × NVENC · ${nv[1] === '∞' ? tr('no session limit', '不限路数') : tr(`${nv[1]} sessions`, `${nv[1]} 路`)}${nv[2] ? ' · AV1' : ''}` : tr('None', '无')) : yn(g.nvenc)], ['NVLink', yn(g.nvlink)], ['MIG', yn(g.mig)]];
   const off = g.img.startsWith('official/');
   const go = (e, sid) => { e.preventDefault(); document.getElementById(sid)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-  const perf = perfOf(g.id), gd = guidesOf(g.id);
-  const subs = [['d-specs', tr('Specifications', '规格')], ...(gd.n ? [['d-guides', tr('In our guides', '场景方案里')]] : []), ['d-use', tr('Use cases', '适用场景')], ['d-fit', tr('Workload fit', '工作负载匹配')], ...(perf.length ? [['d-perf', tr('Performance', '性能')]] : []), ['d-alt', tr('Alternatives', '替代型号')]];
+  const perf = perfOf(g.id), gd = guidesOf(g.id), ms = measuredOf(g.id);
+  const subs = [['d-specs', tr('Specifications', '规格')], ...(ms ? [['d-meas', tr('Our measurements', '我们的实测')]] : []), ...(gd.n ? [['d-guides', tr('In our guides', '场景方案里')]] : []), ['d-use', tr('Use cases', '适用场景')], ['d-fit', tr('Workload fit', '工作负载匹配')], ...(perf.length ? [['d-perf', tr('Performance', '性能')]] : []), ['d-alt', tr('Alternatives', '替代型号')]];
 
   return (
     <>
@@ -96,6 +97,7 @@ export default function Detail() {
       <div className="wrap">
         <section className="dsec" id="d-specs"><div className="dgrid"><div><h2>{tr('Specifications', '规格')}</h2><div style={{ marginTop: 12 }}><St t="ds" /></div></div>
           <div className="panel" style={{ padding: '4px 24px' }}><table className="t"><tbody>{rows.map((r) => <tr key={r[0]}><th scope="row">{r[0]}</th><td className="m">{r[1]}</td></tr>)}</tbody></table></div></div></section>
+        {ms && <Measured d={ms} name={g.name} />}
         {gd.n > 0 && <section className="dsec" id="d-guides"><div className="dgrid"><div><h2>{tr('In our guides', '场景方案里')}</h2><p className="pm-lede">{tr(`Where the ${g.name} is recommended, used by customers or tested.`, `${g.name} 在哪些场景被推荐、客户怎么用、测过什么。`)}</p></div>
           <div className="panel" style={{ padding: '4px 24px' }}>
             {gd.cases.map(({ s, c }, i) => <div className="fitrow" key={'c' + i}><div className="w">{L(c.t)}<small>{tr('Customer case', '客户案例')} · {L(s.name)}</small></div><div className="r" style={{ fontFamily: 'var(--sans)' }}>{c.res.slice(0, 2).map(L).join(' · ')}</div><A className="link" style={{ fontSize: 13.5 }} to={'/scenarios/' + s.id + '#cases'}>{tr('Case', '看案例')} <Ico id="i-arrow" /></A></div>)}

@@ -1,0 +1,894 @@
+{
+ "run": {
+  "id": "rtx-a4000-2026-12-07",
+  "date": "2026-12-07",
+  "time_utc": "03:18",
+  "gpu": "rtx-a4000",
+  "vram_gb": 16,
+  "cc": "8.6",
+  "driver": "620.70.06",
+  "power_limit_w": 140.0,
+  "caps": "NVENC, RT Cores",
+  "source": "DBM benchmark script HTML report",
+  "missing": [
+   "software versions",
+   "plan CPU / RAM",
+   "input / output token counts",
+   "number of runs"
+  ]
+ },
+ "llm": [
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "deepseek-r1:14b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 14765,
+   "conc": 1,
+   "ttft_ms": 445.4,
+   "ttft_p99_ms": 458.3,
+   "tok_s": 6.41,
+   "tok_s_user": 6.41,
+   "peak_mib": 14777,
+   "power_w": 36.5,
+   "flags": [
+    "cpu"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "deepseek-r1:14b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 14765,
+   "conc": 4,
+   "ttft_ms": 9237.1,
+   "ttft_p99_ms": 19835.8,
+   "tok_s": 11.71,
+   "tok_s_user": 2.97,
+   "peak_mib": 14777,
+   "power_w": 36.5,
+   "flags": [
+    "cpu",
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "deepseek-r1:14b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 14765,
+   "conc": 8,
+   "ttft_ms": 3249.1,
+   "ttft_p99_ms": 3612.4,
+   "tok_s": 9.63,
+   "tok_s_user": 1.2,
+   "peak_mib": 14777,
+   "power_w": 36.5,
+   "flags": [
+    "cpu",
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "deepseek-r1:14b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 14765,
+   "conc": 16,
+   "ttft_ms": 12300.2,
+   "ttft_p99_ms": 33581.1,
+   "tok_s": 15.94,
+   "tok_s_user": 1.0,
+   "peak_mib": 14777,
+   "power_w": 36.5,
+   "flags": [
+    "cpu",
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "deepseek-r1:14b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 14765,
+   "conc": 32,
+   "ttft_ms": 188439.4,
+   "ttft_p99_ms": 251585.8,
+   "tok_s": 16.71,
+   "tok_s_user": 0.65,
+   "peak_mib": 14777,
+   "power_w": 36.5,
+   "flags": [
+    "cpu",
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "gemma4:12b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 15449,
+   "conc": 1,
+   "ttft_ms": 600.0,
+   "ttft_p99_ms": 636.4,
+   "tok_s": 24.1,
+   "tok_s_user": 24.1,
+   "peak_mib": 15485,
+   "power_w": 47.2,
+   "flags": [
+    "cpu"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "gemma4:12b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 15449,
+   "conc": 4,
+   "ttft_ms": 3715.9,
+   "ttft_p99_ms": 6591.8,
+   "tok_s": 32.53,
+   "tok_s_user": 8.36,
+   "peak_mib": 15485,
+   "power_w": 47.2,
+   "flags": [
+    "cpu",
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "gemma4:12b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 15449,
+   "conc": 8,
+   "ttft_ms": 6775.6,
+   "ttft_p99_ms": 9685.4,
+   "tok_s": 22.38,
+   "tok_s_user": 2.84,
+   "peak_mib": 15485,
+   "power_w": 47.2,
+   "flags": [
+    "cpu",
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "gemma4:12b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 15449,
+   "conc": 16,
+   "ttft_ms": 19915.5,
+   "ttft_p99_ms": 36257.8,
+   "tok_s": 30.64,
+   "tok_s_user": 1.97,
+   "peak_mib": 15485,
+   "power_w": 47.2,
+   "flags": [
+    "cpu",
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "gemma4:12b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 15449,
+   "conc": 32,
+   "ttft_ms": 100304.7,
+   "ttft_p99_ms": 141961.5,
+   "tok_s": 33.38,
+   "tok_s_user": 1.3,
+   "peak_mib": 15485,
+   "power_w": 47.2,
+   "flags": [
+    "cpu",
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "gpt-oss:20b",
+   "quant": "MXFP4",
+   "ctx": 8192,
+   "static_mib": 14991,
+   "conc": 1,
+   "ttft_ms": 111.3,
+   "ttft_p99_ms": 121.8,
+   "tok_s": 57.1,
+   "tok_s_user": 57.24,
+   "peak_mib": 15017,
+   "power_w": 77.0,
+   "flags": []
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "gpt-oss:20b",
+   "quant": "MXFP4",
+   "ctx": 8192,
+   "static_mib": 14991,
+   "conc": 4,
+   "ttft_ms": 2541.5,
+   "ttft_p99_ms": 5530.4,
+   "tok_s": 86.93,
+   "tok_s_user": 22.81,
+   "peak_mib": 15017,
+   "power_w": 77.0,
+   "flags": [
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "gpt-oss:20b",
+   "quant": "MXFP4",
+   "ctx": 8192,
+   "static_mib": 14991,
+   "conc": 8,
+   "ttft_ms": 1508.9,
+   "ttft_p99_ms": 2706.4,
+   "tok_s": 148.06,
+   "tok_s_user": 18.74,
+   "peak_mib": 15017,
+   "power_w": 77.0,
+   "flags": [
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "gpt-oss:20b",
+   "quant": "MXFP4",
+   "ctx": 8192,
+   "static_mib": 14991,
+   "conc": 16,
+   "ttft_ms": 5087.6,
+   "ttft_p99_ms": 9596.6,
+   "tok_s": 159.05,
+   "tok_s_user": 10.33,
+   "peak_mib": 15017,
+   "power_w": 77.0,
+   "flags": [
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "gpt-oss:20b",
+   "quant": "MXFP4",
+   "ctx": 8192,
+   "static_mib": 14991,
+   "conc": 32,
+   "ttft_ms": 15666.0,
+   "ttft_p99_ms": 20943.9,
+   "tok_s": 201.08,
+   "tok_s_user": 7.86,
+   "peak_mib": 15017,
+   "power_w": 77.0,
+   "flags": [
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "qwen3.5:9b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 11155,
+   "conc": 1,
+   "ttft_ms": 96.8,
+   "ttft_p99_ms": 101.3,
+   "tok_s": 50.01,
+   "tok_s_user": 50.09,
+   "peak_mib": 11165,
+   "power_w": 63.8,
+   "flags": []
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "qwen3.5:9b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 11155,
+   "conc": 4,
+   "ttft_ms": 562.3,
+   "ttft_p99_ms": 1364.2,
+   "tok_s": 94.64,
+   "tok_s_user": 23.78,
+   "peak_mib": 11165,
+   "power_w": 63.8,
+   "flags": [
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "qwen3.5:9b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 11155,
+   "conc": 8,
+   "ttft_ms": 686.3,
+   "ttft_p99_ms": 738.5,
+   "tok_s": 116.68,
+   "tok_s_user": 14.6,
+   "peak_mib": 11165,
+   "power_w": 63.8,
+   "flags": [
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "qwen3.5:9b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 11155,
+   "conc": 16,
+   "ttft_ms": 3699.5,
+   "ttft_p99_ms": 19947.3,
+   "tok_s": 101.68,
+   "tok_s_user": 6.76,
+   "peak_mib": 11165,
+   "power_w": 63.8,
+   "flags": [
+    "queue"
+   ]
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "engine": "ollama",
+   "model": "qwen3.5:9b",
+   "quant": "Q4_K_M",
+   "ctx": 8192,
+   "static_mib": 11155,
+   "conc": 32,
+   "ttft_ms": 23937.1,
+   "ttft_p99_ms": 31645.6,
+   "tok_s": 134.15,
+   "tok_s_user": 5.24,
+   "peak_mib": 11165,
+   "power_w": 63.8,
+   "flags": [
+    "queue"
+   ]
+  }
+ ],
+ "llm_skipped": [
+  {
+   "engine": "ollama",
+   "target": "qwen3.8:27b",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=7.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "ollama",
+   "target": "qwen4:35b-a3b-q4_K_M",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=7.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "ollama",
+   "target": "nemotron-3-nano:30b-a3b-q4_K_M",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=7.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "ollama",
+   "target": "gemma4:26b",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=7.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "ollama",
+   "target": "glm-4.7-flash",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=7.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "ollama",
+   "target": "deepseek-r1:32b",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=7.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "ollama",
+   "target": "gemma4:31b",
+   "status": "skipped",
+   "reason": "Requires VRAM>=32GB & CC>=7.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "ollama",
+   "target": "deepseek-r1:70b",
+   "status": "skipped",
+   "reason": "Requires VRAM>=48GB & CC>=7.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "ollama",
+   "target": "gpt-oss:120b",
+   "status": "skipped",
+   "reason": "Requires VRAM>=80GB & CC>=8.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "ollama",
+   "target": "llama4:17b-scout-16e-instruct-q4_K_M",
+   "status": "skipped",
+   "reason": "Requires VRAM>=80GB & CC>=8.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "ollama",
+   "target": "qwen4:35b-a3b-nvfp4",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=10.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "ollama",
+   "target": "qwen3.8:27b-nvfp4",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=10.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "ollama",
+   "target": "nemotron-3-nano:30b-a3b-nvfp4",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=10.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "openai/gpt-oss-20b (MXFP4)",
+   "status": "pull_or_start_failed",
+   "reason": "vLLM container failed to become healthy (check gated access, OOM, or CUDA compat)"
+  },
+  {
+   "engine": "vllm",
+   "target": "Qwen/Qwen3.5-9B (FP8)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=16GB & CC>=8.9 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "Qwen/Qwen3.5-9B (BF16)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=8.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B (FP8)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=8.9 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "Qwen/Qwen3.8-27B (FP8)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=40GB & CC>=8.9 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "google/gemma-4-26B-A4B-it (FP8)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=40GB & CC>=8.9 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "zai-org/GLM-4.7-Flash (FP8)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=48GB & CC>=8.9 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "Qwen/Qwen3.8-27B (BF16)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=80GB & CC>=8.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "google/gemma-4-31B-it (BF16)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=80GB & CC>=8.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "openai/gpt-oss-120b (MXFP4)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=80GB & CC>=8.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "Qwen/Qwen4-35B-A3B-FP8 (FP8)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=48GB & CC>=8.9 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "deepseek-ai/DeepSeek-V4.1-Flash (BF16/FP8)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=48GB & CC>=8.9 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "nvidia/Gemma-4-26B-A4B-NVFP4 (NVFP4)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=10.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "nvidia/Qwen3.6-35B-A3B-NVFP4 (NVFP4)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=10.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4 (NVFP4)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=10.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "nvidia/Gemma-4-31B-IT-NVFP4 (NVFP4)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=10.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "vllm",
+   "target": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4 (NVFP4)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=80GB & CC>=10.0 (current 16GB, CC 8.6)"
+  }
+ ],
+ "nvenc": [
+  {
+   "res": "1080p60",
+   "codec": "h264_nvenc",
+   "preset": "p1",
+   "fmt": "8-bit NV12",
+   "streams": 1,
+   "fps_each": 397.6,
+   "fps_total": 397.6,
+   "rt": 6.63,
+   "peak_mib": 356,
+   "power_w": 52.8,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "h264_nvenc",
+   "preset": "p1",
+   "fmt": "8-bit NV12",
+   "streams": 4,
+   "fps_each": 127.9,
+   "fps_total": 511.5,
+   "rt": 2.13,
+   "peak_mib": 1413,
+   "power_w": 65.7,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "h264_nvenc",
+   "preset": "p1",
+   "fmt": "8-bit NV12",
+   "streams": 8,
+   "fps_each": 66.3,
+   "fps_total": 530.7,
+   "rt": 1.11,
+   "peak_mib": 2821,
+   "power_w": 68.0,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "h264_nvenc",
+   "preset": "p1",
+   "fmt": "8-bit NV12",
+   "streams": 12,
+   "fps_each": 44.2,
+   "fps_total": 530.3,
+   "rt": 0.74,
+   "peak_mib": 4231,
+   "power_w": 71.6,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "h264_nvenc",
+   "preset": "p1",
+   "fmt": "8-bit NV12",
+   "streams": 16,
+   "fps_each": 33.6,
+   "fps_total": 537.2,
+   "rt": 0.56,
+   "peak_mib": 5640,
+   "power_w": 73.3,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "h264_nvenc",
+   "preset": "p1",
+   "fmt": "8-bit NV12",
+   "streams": 24,
+   "fps_each": 22.4,
+   "fps_total": 536.4,
+   "rt": 0.37,
+   "peak_mib": 8458,
+   "power_w": 75.5,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "h264_nvenc",
+   "preset": "p3",
+   "fmt": "8-bit NV12",
+   "streams": 1,
+   "fps_each": 275.1,
+   "fps_total": 275.1,
+   "rt": 4.58,
+   "peak_mib": 364,
+   "power_w": 47.3,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "h264_nvenc",
+   "preset": "p3",
+   "fmt": "8-bit NV12",
+   "streams": 4,
+   "fps_each": 121.0,
+   "fps_total": 484.0,
+   "rt": 2.02,
+   "peak_mib": 1493,
+   "power_w": 71.6,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "h264_nvenc",
+   "preset": "p3",
+   "fmt": "8-bit NV12",
+   "streams": 8,
+   "fps_each": 62.8,
+   "fps_total": 502.2,
+   "rt": 1.05,
+   "peak_mib": 2937,
+   "power_w": 73.6,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "h264_nvenc",
+   "preset": "p3",
+   "fmt": "8-bit NV12",
+   "streams": 12,
+   "fps_each": 42.1,
+   "fps_total": 505.7,
+   "rt": 0.7,
+   "peak_mib": 4387,
+   "power_w": 74.5,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "h264_nvenc",
+   "preset": "p3",
+   "fmt": "8-bit NV12",
+   "streams": 16,
+   "fps_each": 31.8,
+   "fps_total": 508.1,
+   "rt": 0.53,
+   "peak_mib": 5836,
+   "power_w": 74.6,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "h264_nvenc",
+   "preset": "p3",
+   "fmt": "8-bit NV12",
+   "streams": 24,
+   "fps_each": 21.4,
+   "fps_total": 514.4,
+   "rt": 0.36,
+   "peak_mib": 8782,
+   "power_w": 75.7,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "hevc_nvenc",
+   "preset": "p1",
+   "fmt": "8-bit NV12",
+   "streams": 1,
+   "fps_each": 411.6,
+   "fps_total": 411.6,
+   "rt": 6.86,
+   "peak_mib": 336,
+   "power_w": 54.8,
+   "state": "ok"
+  },
+  {
+   "res": "1080p60",
+   "codec": "hevc_nvenc",
+   "preset": "p3",
+   "fmt": "8-bit NV12",
+   "streams": 1,
+   "fps_each": 262.0,
+   "fps_total": 262.0,
+   "rt": 4.37,
+   "peak_mib": 380,
+   "power_w": 48.4,
+   "state": "ok"
+  },
+  {
+   "res": "4K60",
+   "codec": "h264_nvenc",
+   "preset": "p1",
+   "fmt": "8-bit NV12",
+   "streams": 1,
+   "fps_each": 133.7,
+   "fps_total": 133.7,
+   "rt": 2.23,
+   "peak_mib": 911,
+   "power_w": 60.3,
+   "state": "ok"
+  },
+  {
+   "res": "4K60",
+   "codec": "h264_nvenc",
+   "preset": "p3",
+   "fmt": "8-bit NV12",
+   "streams": 1,
+   "fps_each": 119.5,
+   "fps_total": 119.5,
+   "rt": 1.99,
+   "peak_mib": 937,
+   "power_w": 57.1,
+   "state": "ok"
+  },
+  {
+   "res": "4K60",
+   "codec": "hevc_nvenc",
+   "preset": "p1",
+   "fmt": "8-bit NV12",
+   "streams": 1,
+   "fps_each": 154.5,
+   "fps_total": 154.5,
+   "rt": 2.57,
+   "peak_mib": 661,
+   "power_w": 61.6,
+   "state": "ok"
+  },
+  {
+   "res": "4K60",
+   "codec": "hevc_nvenc",
+   "preset": "p3",
+   "fmt": "8-bit NV12",
+   "streams": 1,
+   "fps_each": 113.7,
+   "fps_total": 113.7,
+   "rt": 1.89,
+   "peak_mib": 825,
+   "power_w": 56.3,
+   "state": "ok"
+  }
+ ],
+ "blender": [
+  {
+   "version": "4.3.0",
+   "backend": "OPTIX",
+   "precision": "FP32",
+   "monster": 1434.11,
+   "junkshop": 885.17,
+   "classroom": 795.18,
+   "total": 3114.46,
+   "peak_mib": 5400,
+   "power_w": 105.5
+  }
+ ],
+ "diffusers": [],
+ "diffusers_skipped": [
+  {
+   "engine": "diffusers",
+   "target": "black-forest-labs/FLUX.1-schnell (BF16)",
+   "status": "pull_or_run_failed",
+   "reason": "GatedRepoError: 403 Client Error. Cannot access gated repo for url https://huggingface.co/black-forest-labs/FLUX.1-schnell/"
+  },
+  {
+   "engine": "diffusers",
+   "target": "Qwen/Qwen-Image-2.1 (BF16)",
+   "status": "pull_or_run_failed",
+   "reason": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.16 GiB. GPU 0 has a total capacity of 15.62 GiB of which 115.25 MiB is free. Including non-PyTorch memory, this process has 15.50 GiB memory in use. Of the allo"
+  },
+  {
+   "engine": "diffusers",
+   "target": "diffusers/FLUX.2-dev-bnb-4bit (BNB-NF4)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=8.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "diffusers",
+   "target": "black-forest-labs/FLUX.2-dev (BF16)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=48GB & CC>=8.0 (current 16GB, CC 8.6)"
+  }
+ ],
+ "comfyui": [
+  {
+   "track": "Track1_16G_Baseline",
+   "model": "SDXL 1.0 Base",
+   "quant": "FP16",
+   "res": "1024×1024",
+   "steps": 25,
+   "sampler": "euler/normal",
+   "sec": 12.83,
+   "img_min": 4.68,
+   "peak_mib": 15847,
+   "power_w": 26.8
+  },
+  {
+   "track": "Track1_16G_Baseline",
+   "model": "FLUX.1-schnell",
+   "quant": "FP8",
+   "res": "1024×1024",
+   "steps": 4,
+   "sampler": "euler/simple",
+   "sec": 7.73,
+   "img_min": 7.76,
+   "peak_mib": 15847,
+   "power_w": 26.8
+  }
+ ],
+ "comfyui_skipped": [
+  {
+   "engine": "comfyui",
+   "target": "FLUX.1-dev (FP8)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=8.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "comfyui",
+   "target": "Z-Image-Turbo (BF16)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=24GB & CC>=8.0 (current 16GB, CC 8.6)"
+  },
+  {
+   "engine": "comfyui",
+   "target": "FLUX.1-dev (BF16)",
+   "status": "skipped",
+   "reason": "Requires VRAM>=48GB & CC>=8.0 (current 16GB, CC 8.6)"
+  }
+ ],
+ "power_suspect": {
+  "llm": true,
+  "comfyui": true
+ }
+}
