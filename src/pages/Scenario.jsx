@@ -85,7 +85,7 @@ export function Scenario() {
         {hasCases && <section className="sc-sec" id="cases"><h2>{tr('Customer cases', '客户案例')}</h2>
           <p className="sc-note" style={{ marginTop: -8, marginBottom: 20 }}>{tr('What the customer needed, what they chose, and what happened.', '客户要做什么、选了什么、结果怎样。')}</p>
           <div className="sc-grid">{cases.map((c, i) => (
-            <div className="panel sc-case" key={i}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'flex-start' }}><h3>{L(c.t)}</h3><St t={c.draft ? 'draft' : 'cust'} /></div>
+            <div className="panel sc-case" key={i}><div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'flex-start' }}><h3>{L(c.t)}</h3><St t={c.draft ? 'draft' : c.by || 'cust'} /></div>
               <ol className="sc-story">
                 {c.need && <li><span>{tr('Needed', '需求')}</span><p>{L(c.need)}</p></li>}
                 <li><span>{tr('Setup', '选的配置')}</span><p>{c.gpu && <><A className="link" to={'/gpu/' + c.gpu}>{G(c.gpu).name}</A><br /></>}<span className="mono" style={{ fontSize: 13 }}>{c.stack}</span>{c.gpu && SPEC[c.gpu] && <><br /><span className="sc-note">{tr(`Matching GPU Mart plan today: ${L(SPEC[c.gpu][0])}, from $${SPEC[c.gpu][1]}/mo`, `GPU Mart 现在对应的套餐：${L(SPEC[c.gpu][0])}，$${SPEC[c.gpu][1]}/月起`)}</span></>}</p></li>

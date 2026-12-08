@@ -153,7 +153,7 @@ const FIRST = [
       ],
     },
     cases: [
-      { t: b('Live TV transcoding', '电视直播转码'), need: b('Transcode 10 live TV feeds at 1080p50 in real time on one server', '一台服务器实时转码 10 路 1080p50 电视直播'), gpu: 'rtx-5090', stack: 'FFmpeg · NVENC', res: [b('10 feeds, real time', '10 路实时')], note: null },
+      { t: b('Live TV transcoding', '电视直播转码'), by: 'dbm', need: b('Transcode 10 live TV feeds at 1080p50 in real time on one server', '一台服务器实时转码 10 路 1080p50 电视直播'), gpu: 'rtx-5090', stack: 'FFmpeg · NVENC', res: [b('10 feeds, real time', '10 路实时')], note: null },
       { t: b('ABR streaming: 8 feeds × 5 renditions', '多码率直播：8 路 × 5 档'), need: b('The old encoder hit full load and stopped producing segments; 8 feeds × 5 renditions needed', '原编码服务器满载、停止输出切片，需要 8 路输入 × 5 档输出'), gpu: 'a40', stack: 'FFmpeg · origin server', res: [b('40 encode outputs', '40 路编码输出'), b('48-hour trial, 1 Gbps port', '48 小时试用，1 Gbps 端口')], note: b('Old encoder hit full load and stopped producing segments.', '原编码器满载，停止输出切片。') },
       { t: b('24/7 channels: 15 → 30', '7×24 频道：15 → 30 路'), need: b('24/7 channels that cannot stop, growing from 15–17 to 30 on a new machine', '频道 7×24 不能停，要从 15–17 路扩到 30 路并换新机器'), gpu: 'rtx-a5000', stack: 'Windows · H.264 / HEVC in · 480p30 out', res: [b('15–17 channels today', '目前 15–17 路'), b('Planning 30', '计划扩到 30 路')], note: null },
       { t: b('Creator desktops', '主播桌面'), need: b('Shared cloud desktops for 3–5 TikTok creators', '3–5 个 TikTok 主播共用的云端直播桌面'), gpu: null, stack: 'OBS · TikTok LIVE Studio · Sunshine', res: [b('6 encodes for 3 creators', '3 个主播 6 路编码'), b('10 for 5', '5 个主播 10 路')], note: b('Planning figures, not a measured test.', '规划值，不是实测。') },
